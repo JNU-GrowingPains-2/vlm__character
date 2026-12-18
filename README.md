@@ -96,7 +96,7 @@ python pipeline/generate_images_openai.py --prompts out/image_prompts.json  # �
 |---|---|---|
 | VLM 라벨 추출 (Qwen3-VL-8B) | RunPod RTX 4090 | 평균 11.4초 · P50 11.3초 · P95 12.3초 (n=147) |
 | 설명문 만들기 | 코드 | 0초에 가까움 |
-| 그림 생성 (gpt-image-1.5, medium) | OpenAI API (네트워크 포함) | 평균 11.1초 · P50 10.8초 · P95 12.3초 (n=100 측정) |
+| 그림 생성 (gpt-image-1.5, medium) | OpenAI API (네트워크 포함) | 평균 11.1초 · P50 10.8초 · P95 12.3초 (n=147 측정) |
 | **사진 1장 → 캐릭터** | | **약 22초** |
 
 - VLM 시간은 모델을 올리는 시간(약 4초)과 첫 실행 워밍업을 뺀, 답을 끝까지 쓰는 시간이다. 대부분(98%)이 답을 쓰는 시간이다.
@@ -141,7 +141,7 @@ python pipeline/generate_images_openai.py --prompts out/image_prompts.json  # �
 - 아이 사진은 VLM을 돌리는 GPU 서버 안에서만 읽고, 밖으로 나가는 것은 텍스트 라벨뿐이다. 그림 AI에는 사진을 보내지 않는다.
 - 이 레포에 아이 사진, 사진 목록, 라벨, VLM 출력, 생성 그림, API 키를 올리지 않는다.
 - 결과 요약의 숫자는 실험 때 VLM이 성별(Male)까지 함께 답한 질문(속성 25개)으로 얻은 값이다. 서비스용 `config/vlm_prompt.txt`는 성별을 입력값으로 받기로 해서 Male을 뺐다.
-- 그림 생성 시간은 100장에서 측정했다.
+- 그림 생성 시간은 147장에서 측정했다.
 
 ## 공개 모델 라이선스
 
