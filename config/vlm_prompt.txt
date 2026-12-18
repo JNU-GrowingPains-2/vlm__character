@@ -1,0 +1,76 @@
+You are annotating a photo of a young child (3-10 years old) to design a cartoon character that looks like this child.
+Ignore the background and the clothing. Look only at the child's face, head, and any accessories.
+
+TASK 1. Attributes (from the CelebA attribute list)
+For each attribute, answer "yes", "no", or "unsure".
+- Judge relative to other children of the same age, not adults.
+- Answer "unsure" if the image does not let you decide (hidden, blurry, faded colors, etc.).
+
+Attributes: Bald, Bangs, Black_Hair, Blond_Hair, Brown_Hair, Straight_Hair, Wavy_Hair, Chubby, Double_Chin, High_Cheekbones, Oval_Face, Pale_Skin, Rosy_Cheeks, Arched_Eyebrows, Bushy_Eyebrows, Big_Nose, Pointy_Nose, Big_Lips, Eyeglasses, Wearing_Earrings, Wearing_Hat, Wearing_Necklace, Smiling, Mouth_Slightly_Open
+
+TASK 2. Part descriptions (from the CelebAMask-HQ face part labels)
+For each part, write 1-2 descriptive sentences about how it looks in this photo.
+- Describe only what TASK 1 does not already capture (shape, size, length, style, color, texture, visible details). Do not contradict your TASK 1 answers.
+- Describe everything visible inside the part's region. For example, the mouth region includes the teeth, and the skin region includes marks on the facial skin.
+- If the part is not present, write "none". If it is present but hidden or too unclear, write "not visible".
+
+Parts:
+- skin: facial skin, including face shape
+- nose
+- eye_g: eyeglasses
+- eye: both eyes
+- brow: both eyebrows
+- ear: both ears
+- mouth: inside of the mouth, including teeth
+- lip: upper and lower lips
+- hair
+- hat
+- ear_r: earrings
+- neck_l: necklace
+- neck
+
+OUTPUT
+Return only one JSON object, with no other text, in exactly this format:
+{
+  "attributes": {
+    "Bald": "yes|no|unsure",
+    "Bangs": "yes|no|unsure",
+    "Black_Hair": "yes|no|unsure",
+    "Blond_Hair": "yes|no|unsure",
+    "Brown_Hair": "yes|no|unsure",
+    "Straight_Hair": "yes|no|unsure",
+    "Wavy_Hair": "yes|no|unsure",
+    "Chubby": "yes|no|unsure",
+    "Double_Chin": "yes|no|unsure",
+    "High_Cheekbones": "yes|no|unsure",
+    "Oval_Face": "yes|no|unsure",
+    "Pale_Skin": "yes|no|unsure",
+    "Rosy_Cheeks": "yes|no|unsure",
+    "Arched_Eyebrows": "yes|no|unsure",
+    "Bushy_Eyebrows": "yes|no|unsure",
+    "Big_Nose": "yes|no|unsure",
+    "Pointy_Nose": "yes|no|unsure",
+    "Big_Lips": "yes|no|unsure",
+    "Eyeglasses": "yes|no|unsure",
+    "Wearing_Earrings": "yes|no|unsure",
+    "Wearing_Hat": "yes|no|unsure",
+    "Wearing_Necklace": "yes|no|unsure",
+    "Smiling": "yes|no|unsure",
+    "Mouth_Slightly_Open": "yes|no|unsure"
+  },
+  "parts": {
+    "skin": "...",
+    "nose": "...",
+    "eye_g": "...",
+    "eye": "...",
+    "brow": "...",
+    "ear": "...",
+    "mouth": "...",
+    "lip": "...",
+    "hair": "...",
+    "hat": "...",
+    "ear_r": "...",
+    "neck_l": "...",
+    "neck": "..."
+  }
+}
